@@ -1,0 +1,59 @@
+{
+  "task": "binary",
+  "class_names": [
+    "Normal",
+    "Abnormal"
+  ],
+  "class_counts": [
+    735,
+    840
+  ],
+  "model": {
+    "num_channels": 53,
+    "seq_len": 3000,
+    "patch_len": 100,
+    "patch_stride": 100,
+    "hidden_dim": 64,
+    "ffn_dim": 256,
+    "num_heads": 4,
+    "num_layers": 2,
+    "num_patterns": 12,
+    "expert_hidden_dim": 64,
+    "num_experts": 8,
+    "dropout": 0.25,
+    "use_patch_padding": true,
+    "router_dim": 64,
+    "router_temperature": 1.0,
+    "pattern_top_m": 3,
+    "dft_num_coeffs": 16
+  },
+  "loss": {
+    "lambda_orth": 0.001,
+    "lambda_private": 0.0005,
+    "lambda_router": 0.001,
+    "lambda_load_balance": 0.05,
+    "label_smoothing": 0.05
+  },
+  "training": {
+    "lr": 0.0005,
+    "weight_decay": 0.01,
+    "batch_size": 16,
+    "epochs": 120,
+    "early_stop_patience": 10,
+    "scheduler_t_max": 120,
+    "grad_clip": 1.0,
+    "num_workers": 2,
+    "selection_metric": "f1",
+    "prestandardize_chunk_size": 128
+  },
+  "cv": {
+    "num_folds": 4,
+    "val_folds": 10,
+    "split_seed": 2025,
+    "run_seeds": [
+      2025,
+      2026,
+      2027
+    ]
+  }
+}
