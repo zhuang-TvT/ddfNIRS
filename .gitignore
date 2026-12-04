@@ -1,0 +1,12 @@
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+results/
+*.npy
+*.npz
+*.mat
+*.pt
+*.pth
+*.ckpt
+*manifest*.csv
